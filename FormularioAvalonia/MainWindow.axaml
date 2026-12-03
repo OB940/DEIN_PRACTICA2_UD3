@@ -1,0 +1,153 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="760"
+        x:Class="FormularioAvalonia.MainWindow"
+        Title="IES El Majuelo - Inscripción al curso"
+        MinWidth="560" MinHeight="480" MaxWidth="760" MaxHeight="760">
+    
+    <DockPanel Background="#F3F6FA">
+
+                        <!-- HEADER DE LA PÁGINA -->
+        <Border DockPanel.Dock="Top" Background="#1f4e79" Padding="25">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel>
+                    <TextBlock Text="Inscripción al curso" FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        VerticalAlignment="Top"/>
+                    
+                    <TextBlock Text="IES El Majuelo - Formación complementaria"
+                        Foreground="#C2DAF1"
+                        FontWeight="Light"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+                        <!-- FOOTER DE LA PÁGINA -->
+        <Border DockPanel.Dock="Bottom" Background="#ffffff" MaxHeight="50" Padding="10 10 30 10" BorderBrush="#DCE0E4" BorderThickness="0 1 0 0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20">
+                <Button Content="Limpiar" Background="#FFFFFF" BorderBrush="#DCE0E4" Padding="30 5 30 5" Width="110"></Button>
+                <Button Content="Enviar" Background="#1f4e79" Padding="30 5 30 5" Foreground="#FFFFFF" FontWeight="Light" Width="110"></Button>
+            </StackPanel>
+        </Border>
+
+                    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA -->
+        <ScrollViewer>
+            <Grid RowDefinitions="Auto, *, Auto">
+                <StackPanel>
+                    <Border Background="#FFFFFF" Padding="15" Margin="18 18 18 10" BorderThickness="1" CornerRadius="8" BorderBrush="#DCE0E4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="Datos personales" Foreground="#1F4E79" FontWeight="DemiBold"/> 
+
+                                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="150">
+                                    <TextBlock Grid.Column="0" 
+                                            Text="Nombre" 
+                                            FontWeight="Light" VerticalAlignment="Center"/>
+                                    
+                                    <TextBox Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="144">
+                                    <TextBlock Grid.Column="0" 
+                                            Text="Apellidos" 
+                                            FontWeight="Light" VerticalAlignment="Center"/>
+                                    
+                                    <TextBox Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="69">
+                                    <TextBlock Grid.Column="0" 
+                                            Text="Fecha de nacimiento" 
+                                            FontWeight="Light" VerticalAlignment="Center"/>
+                                    
+                                    <DatePicker Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+
+                                
+                                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="84">
+                                    <TextBlock Grid.Column="0" 
+                                            Text="Correo electrónico" 
+                                            FontWeight="Light" VerticalAlignment="Center"/>
+                                            
+                                    <TextBox Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Background="#FFFFFF" Padding="15" Margin="18 5 18 10" BorderThickness="1" CornerRadius="8" BorderBrush="#DCE0E4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="Curso" Foreground="#1F4E79" FontWeight="DemiBold"/>
+                
+                                <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" ColumnSpacing="140" RowSpacing="12">         
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Curso" FontWeight="Light" VerticalAlignment="Center"/>
+                                    
+                                    <ComboBox Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Stretch" SelectedIndex="0">
+                                        <ComboBoxItem>Diseño de interfaces con Avalonia</ComboBoxItem>
+                                        <ComboBoxItem>Curso de DAW</ComboBoxItem>
+                                        <ComboBoxItem>Curso de DAM</ComboBoxItem>
+                                        <ComboBoxItem>Curso de ASIR</ComboBoxItem>
+                                    </ComboBox>
+                                
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Modalidad" FontWeight="Light" VerticalAlignment="Center"/>
+
+                                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="15">
+                                        <RadioButton Content="Presencial" GroupName="Modalidad"/>
+                                        <RadioButton Content="Online" GroupName="Modalidad"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Background="#FFFFFF" Padding="15" Margin="18 5 18 10" BorderThickness="1" CornerRadius="8" BorderBrush="#DCE0E4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="Preferencias" Foreground="#1F4E79" FontWeight="DemiBold"/>
+                                
+                                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="150">
+                                    <TextBlock Grid.Column="0" Grid.Row="0" Text="Intereses" VerticalAlignment="Center" />
+                                    
+                                    <Grid ColumnDefinitions="*, *, *" RowDefinitions="Auto, *" ColumnSpacing="0" Grid.Column="1">
+                                        <CheckBox Grid.Row="0" Grid.Column="0" FontSize="13">Programación</CheckBox>
+                                        <CheckBox Grid.Row="0" Grid.Column="1" FontSize="13">Diseño</CheckBox>
+                                        <CheckBox Grid.Row="0" Grid.Column="2" FontSize="13">Bases de Datos</CheckBox>
+
+                                        <CheckBox Grid.Row="1" Grid.Column="0" FontSize="13">Redes</CheckBox>
+                                        <CheckBox Grid.Row="1" Grid.Column="1" FontSize="13">Móvil</CheckBox>
+                                        <CheckBox Grid.Row="1" Grid.Column="2" FontSize="13">Videojuegos</CheckBox>
+                                    </Grid>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="150">
+                                    <TextBlock Grid.Column="0" Grid.Row="0" Text="Nivel 1-5" VerticalAlignment="Center" />
+                                    
+                                    <Grid ColumnDefinitions="*" RowDefinitions="Auto, *" ColumnSpacing="0" Grid.Column="1">
+                                        <Slider Grid.Row="0" Minimum="0" Maximum="4" TickFrequency="1" IsSnapToTickEnabled="True"></Slider>
+                                        
+                                        <TextBlock Text="1 = Principiante - 5 = Avanzado" Grid.Column="0" Grid.Row="1" FontSize="13" VerticalAlignment="Center"></TextBlock>
+                                    </Grid>
+                                </Grid>
+                                
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Background="#FFFFFF" Padding="15" Margin="18 5 18 10" BorderThickness="1" CornerRadius="8" BorderBrush="#DCE0E4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="Observaciones" Foreground="#1F4E79" FontWeight="DemiBold"/>
+                                <TextBox VerticalAlignment="Center" Height="80" TextWrapping="Wrap" PlaceholderText="Escribe un comentario aquí" MaxLength="500" AcceptsReturn="True" AcceptsTab="True"></TextBox>
+                                <TextBlock Text="Máximo 500 caracteres."/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
